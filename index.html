@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="5 Signs He's Emotionally Unavailable Quiz by Softly Secure. Discover the 5 signs of emotional unavailability with this interactive 5-question quiz.">
+<meta property="og:description" content="Take this quick 5-question quiz to find out if the man you're seeing is emotionally unavailable.">
+<meta property="og:title" content="5 Signs He's Emotionally Unavailable">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<title>5 Signs He's Emotionally Unavailable — Softly Secure</title>
+
+<!-- Google Fonts: Playfair Display + Lato -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+
+<style>
+  /* ===== CSS VARIABLES ===== */
+  :root {
+    --bg:       #FFF8F0;
+    --blush:    #F7D6E0;
+    --rose:     #C86B85;
+    --rose-dark:#b05a73;
+    --text:     #4A4A4A;
+    --sage:     #A3B5A6;
+    --soft-pink:#fce8ee;
+    --white:    #ffffff;
+    --border:   #f0d8e0;
+    --shadow:   0 4px 24px rgba(200,107,133,0.12);
+    --radius:   18px;
+    --radius-sm:10px;
+  }
+
+  /* ===== RESET ===== */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  /* ===== BASE ===== */
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Lato', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* ===== HEADER ===== */
+  .site-header {
+    width: 100%;
+    background: var(--blush);
+    text-align: center;
+    padding: 20px 24px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .site-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: var(--rose);
+    font-weight: 700;
+    letter-spacing: 0.01em;
+  }
+  .site-tagline {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.82rem;
+    color: var(--sage);
+    margin-top: 2px;
+    letter-spacing: 0.04em;
+  }
+
+  /* ===== MAIN CONTAINER ===== */
+  .quiz-wrap {
+    width: 100%;
+    max-width: 560px;
+    padding: 36px 20px 60px;
+    flex: 1;
+  }
+
+  /* ===== CARD ===== */
+  .card {
+    background: var(--white);
+    border-radius: var(--radius);
+    border: 1.5px solid var(--border);
+    padding: 36px 32px;
+    box-shadow: var(--shadow);
+    animation: fadeUp 0.4s ease both;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===== INTRO SCREEN ===== */
+  .intro-icon { font-size: 2.8rem; text-align: center; margin-bottom: 16px; }
+  .intro-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.5rem, 5vw, 2rem);
+    color: var(--rose);
+    text-align: center;
+    line-height: 1.3;
+    margin-bottom: 12px;
+  }
+  .intro-sub {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.95rem;
+    color: #7a6a72;
+    text-align: center;
+    line-height: 1.7;
+    margin-bottom: 28px;
+  }
+
+  /* ===== PROGRESS BAR ===== */
+  .progress-wrap {
+    background: var(--border);
+    border-radius: 99px;
+    height: 6px;
+    margin-bottom: 24px;
+    overflow: hidden;
+  }
+  .progress-bar {
+    height: 6px;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--rose), var(--sage));
+    transition: width 0.5s ease;
+    width: 0%;
+  }
+  .progress-label {
+    font-size: 0.78rem;
+    color: var(--sage);
+    text-align: right;
+    margin-bottom: 8px;
+    letter-spacing: 0.05em;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  /* ===== QUESTION ===== */
+  .question-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    color: var(--text);
+    line-height: 1.5;
+    margin-bottom: 24px;
+  }
+  .answer-btns {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .answer-btn {
+    flex: 1;
+    padding: 13px 20px;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--border);
+    background: var(--white);
+    font-family: 'Lato', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .answer-btn:hover { border-color: var(--rose); background: var(--soft-pink); color: var(--rose); }
+  .answer-btn.selected-yes { background: var(--soft-pink); border-color: var(--rose); color: var(--rose); }
+  .answer-btn.selected-no  { background: #eaf0ea; border-color: var(--sage); color: #4a7a52; }
+
+  /* ===== NEXT BUTTON ===== */
+  .next-btn {
+    display: none;
+    width: 100%;
+    padding: 14px;
+    background: var(--rose);
+    color: var(--white);
+    border: none;
+    border-radius: var(--radius-sm);
+    font-family: 'Lato', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    letter-spacing: 0.02em;
+  }
+  .next-btn:hover { background: var(--rose-dark); transform: translateY(-1px); }
+  .next-btn.visible { display: block; animation: fadeUp 0.3s ease; }
+
+  /* ===== PRIMARY BUTTON ===== */
+  .btn-primary {
+    display: block;
+    width: 100%;
+    padding: 15px 20px;
+    background: var(--rose);
+    color: var(--white);
+    border: none;
+    border-radius: var(--radius-sm);
+    font-family: 'Lato', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    text-align: center;
+    letter-spacing: 0.02em;
+  }
+  .btn-primary:hover { background: var(--rose-dark); transform: translateY(-1px); }
+
+  /* ===== EMAIL GATE ===== */
+  .gate-icon { font-size: 2.2rem; text-align: center; margin-bottom: 12px; }
+  .gate-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--rose);
+    text-align: center;
+    margin-bottom: 6px;
+  }
+  .gate-sub {
+    font-size: 0.88rem;
+    color: #7a6a72;
+    text-align: center;
+    margin-bottom: 24px;
+    line-height: 1.6;
+  }
+  .form-field { margin-bottom: 14px; }
+  .form-field label {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #7a6a72;
+    margin-bottom: 6px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .form-field input {
+    width: 100%;
+    padding: 13px 16px;
+    border-radius: var(--radius-sm);
+    border: 1.5px solid var(--border);
+    font-family: 'Lato', sans-serif;
+    font-size: 0.95rem;
+    color: var(--text);
+    background: var(--white);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .form-field input:focus { border-color: var(--rose); }
+  .form-error {
+    font-size: 0.82rem;
+    color: var(--rose);
+    margin-top: 10px;
+    display: none;
+    text-align: center;
+  }
+  .privacy-note {
+    font-size: 0.75rem;
+    color: #b0a0a8;
+    text-align: center;
+    margin-top: 12px;
+    line-height: 1.5;
+  }
+
+  /* ===== RESULTS ===== */
+  .result-icon { font-size: 2.5rem; text-align: center; margin-bottom: 12px; }
+  .result-score-label {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.78rem;
+    color: var(--sage);
+    text-align: center;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .result-score {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--rose);
+    text-align: center;
+    margin-bottom: 20px;
+    font-weight: 700;
+  }
+  .result-interpretation {
+    background: var(--soft-pink);
+    border-left: 4px solid var(--rose);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    padding: 16px 18px;
+    margin-bottom: 20px;
+    font-size: 0.95rem;
+    color: #6a4a5a;
+    line-height: 1.7;
+    font-style: italic;
+  }
+  .result-inbox {
+    background: #eaf0ea;
+    border-radius: var(--radius-sm);
+    padding: 14px 18px;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .result-inbox-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 2px; }
+  .result-inbox-text { font-size: 0.9rem; color: #4a6a52; line-height: 1.6; font-weight: 700; }
+
+  /* ===== STAR RATING ===== */
+  .rating-section { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--border); text-align: center; }
+  .rating-label {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.85rem;
+    color: #9a8a92;
+    margin-bottom: 12px;
+  }
+  .stars { display: flex; justify-content: center; gap: 8px; }
+  .star {
+    font-size: 1.8rem;
+    cursor: pointer;
+    color: var(--border);
+    transition: color 0.15s, transform 0.15s;
+    line-height: 1;
+  }
+  .star:hover, .star.lit { color: #e8a44a; transform: scale(1.15); }
+  .rating-thanks {
+    font-size: 0.85rem;
+    color: var(--sage);
+    margin-top: 10px;
+    display: none;
+    animation: fadeUp 0.3s ease;
+  }
+  .rating-thanks.show { display: block; }
+
+  /* ===== FOOTER ===== */
+  .site-footer {
+    width: 100%;
+    text-align: center;
+    padding: 20px;
+    font-size: 0.78rem;
+    color: #b0a0a8;
+    border-top: 1px solid var(--border);
+    font-family: 'Lato', sans-serif;
+  }
+
+  /* ===== SCREENS ===== */
+  .screen { display: none; }
+  .screen.active { display: block; }
+
+  /* ===== MOBILE ===== */
+  @media (max-width: 480px) {
+    .card { padding: 28px 20px; }
+    .quiz-wrap { padding: 24px 14px 50px; }
+    .answer-btns { flex-direction: column; gap: 10px; }
+    .answer-btn { padding: 14px; }
+    .intro-title { font-size: 1.45rem; }
+    .result-score { font-size: 1.6rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="site-logo">Softly Secure</div>
+  <div class="site-tagline">Relationship wisdom for women who want love without losing themselves.</div>
+</header>
+
+<!-- MAIN -->
+<main class="quiz-wrap">
+
+  <!-- SCREEN 1: INTRO -->
+  <div class="screen active" id="screen-intro">
+    <div class="card">
+      <div class="intro-icon">💔</div>
+      <h1 class="intro-title">5 Signs He's Emotionally Unavailable</h1>
+      <p class="intro-sub">Take this quick 5-question quiz to find out if the man you're seeing is emotionally unavailable — and what it means for you.</p>
+      <button class="btn-primary" onclick="startQuiz()">Start Quiz →</button>
+    </div>
+  </div>
+
+  <!-- SCREEN 2: QUESTIONS -->
+  <div class="screen" id="screen-quiz">
+    <div class="card">
+      <div class="progress-label" id="progress-label">Question 1 of 5</div>
+      <div class="progress-wrap">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+      <p class="question-text" id="question-text"></p>
+      <div class="answer-btns">
+        <button class="answer-btn" id="btn-yes" onclick="answer(true)">Yes</button>
+        <button class="answer-btn" id="btn-no"  onclick="answer(false)">No</button>
+      </div>
+      <button class="next-btn" id="next-btn" onclick="nextQuestion()">Next →</button>
+    </div>
+  </div>
+
+  <!-- SCREEN 3: EMAIL GATE -->
+  <div class="screen" id="screen-gate">
+    <div class="card">
+      <div class="gate-icon">📬</div>
+      <h2 class="gate-title">Almost there!</h2>
+      <p class="gate-sub">Enter your name and email to see your results and get personalized guidance — free.</p>
+      <div class="form-field">
+        <label for="input-name">First Name</label>
+        <input type="text" id="input-name" placeholder="Your first name" autocomplete="given-name">
+      </div>
+      <div class="form-field">
+        <label for="input-email">Email Address</label>
+        <input type="email" id="input-email" placeholder="your@email.com" autocomplete="email">
+      </div>
+      <button class="btn-primary" onclick="submitGate()">See My Results →</button>
+      <div class="form-error" id="form-error">Please enter a valid name and email address.</div>
+      <p class="privacy-note">No spam, ever. Unsubscribe anytime. Your information is safe.</p>
+    </div>
+  </div>
+
+  <!-- SCREEN 4: RESULTS -->
+  <div class="screen" id="screen-results">
+    <div class="card">
+      <div class="result-icon">🌸</div>
+      <div class="result-score-label">Your Results — Based on Your Answers</div>
+      <div class="result-score" id="result-score-text"></div>
+      <div class="result-interpretation" id="result-interpretation"></div>
+      <div class="result-inbox">
+        <div class="result-inbox-icon">📩</div>
+        <div class="result-inbox-text">Check your inbox — I've sent you your full breakdown and what to do next. It arrives in the next few minutes.</div>
+      </div>
+
+      <div class="rating-section">
+        <div class="rating-label">How helpful was this quiz?</div>
+        <div class="stars" id="stars">
+          <span class="star" onclick="rate(1)">★</span>
+          <span class="star" onclick="rate(2)">★</span>
+          <span class="star" onclick="rate(3)">★</span>
+          <span class="star" onclick="rate(4)">★</span>
+          <span class="star" onclick="rate(5)">★</span>
+        </div>
+        <div class="rating-thanks" id="rating-thanks">Thank you for your feedback 💕</div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="site-footer">© 2026 Softly Secure</footer>
+
+<script>
+// ===== QUIZ DATA =====
+const questions = [
+  "Does he go hot and cold — very present one moment, then distant the next?",
+  "Does he avoid committing to labels or talking about the future with you?",
+  "When you open up emotionally, does he pull away or change the subject?",
+  "Do you feel more anxious than calm when thinking about where things stand?",
+  "Have you asked for clarity more than once and still don't have a clear answer?",
+];
+
+let currentQ   = 0;
+let answers    = [];
+let yesCount   = 0;
+let answered   = false;
+
+// ===== START QUIZ =====
+function startQuiz() {
+  showScreen('screen-quiz');
+  renderQuestion();
+}
+
+// ===== RENDER QUESTION =====
+function renderQuestion() {
+  answered = false;
+  document.getElementById('question-text').textContent = questions[currentQ];
+  document.getElementById('progress-label').textContent = `Question ${currentQ + 1} of ${questions.length}`;
+  document.getElementById('progress-bar').style.width = `${(currentQ / questions.length) * 100}%`;
+  document.getElementById('btn-yes').className = 'answer-btn';
+  document.getElementById('btn-no').className  = 'answer-btn';
+  document.getElementById('next-btn').className = 'next-btn';
+}
+
+// ===== ANSWER =====
+function answer(isYes) {
+  if (answered) return;
+  answered = true;
+  answers.push(isYes);
+  if (isYes) {
+    yesCount++;
+    document.getElementById('btn-yes').className = 'answer-btn selected-yes';
+  } else {
+    document.getElementById('btn-no').className = 'answer-btn selected-no';
+  }
+  document.getElementById('next-btn').className = 'next-btn visible';
+}
+
+// ===== NEXT QUESTION =====
+function nextQuestion() {
+  currentQ++;
+  if (currentQ >= questions.length) {
+    showScreen('screen-gate');
+  } else {
+    renderQuestion();
+  }
+}
+
+// ===== EMAIL GATE SUBMIT =====
+function submitGate() {
+  const name  = document.getElementById('input-name').value.trim();
+  const email = document.getElementById('input-email').value.trim();
+  const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+  if (!name || !emailValid) {
+    document.getElementById('form-error').style.display = 'block';
+    return;
+  }
+  document.getElementById('form-error').style.display = 'none';
+
+  // TODO: POST to your email provider (Omnisend) here
+  // fetch('YOUR_OMNISEND_ENDPOINT', { method:'POST', body: JSON.stringify({ name, email, score: yesCount }) });
+
+  showResults();
+}
+
+// ===== SHOW RESULTS =====
+function showResults() {
+  const scoreEl = document.getElementById('result-score-text');
+  const interp  = document.getElementById('result-interpretation');
+
+  scoreEl.textContent = `${yesCount} of 5 signs apply`;
+
+  if (yesCount >= 4) {
+    interp.textContent = "You're likely dealing with a pattern of emotional unavailability. This is not about you being 'too much' — it's about him being unable to meet you where you are. You deserve someone who can.";
+  } else if (yesCount >= 2) {
+    interp.textContent = "There are signs of emotional unavailability here. Pay attention to whether these patterns continue or deepen. Trust your gut — it's usually right before your mind catches up.";
+  } else {
+    interp.textContent = "This person may be emotionally available. But if you still feel anxious or unsure, the issue might lie in your own attachment patterns — not in him. That's equally important to explore.";
+  }
+
+  showScreen('screen-results');
+}
+
+// ===== STAR RATING =====
+function rate(n) {
+  const stars = document.querySelectorAll('.star');
+  stars.forEach((s, i) => {
+    s.className = i < n ? 'star lit' : 'star';
+  });
+  document.getElementById('rating-thanks').classList.add('show');
+}
+
+// ===== SCREEN SWITCHER =====
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
